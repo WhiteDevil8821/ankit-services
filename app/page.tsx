@@ -1,29 +1,24 @@
-import type { Metadata } from "next"
 import Navbar from "@/components/navbar"
 import HeroSection from "@/components/hero-section"
 import AboutSection from "@/components/about-section"
 import ServicesSection from "@/components/services-section"
 import WhyChooseUsSection from "@/components/why-choose-us-section"
-import BookingFormSection from "@/components/booking-form-section"
 import TestimonialsSection from "@/components/testimonials-section"
+import BookingFormSection from "@/components/booking-form-section"
 import ContactSection from "@/components/contact-section"
 import Footer from "@/components/footer"
 
-export const metadata: Metadata = {
-  title: "Ankit Services - Taxi Booking",
-  description: "Book your taxi with Ankit Services for reliable and comfortable travel",
-}
-
 export default function Home() {
   return (
-    <main className="min-h-screen">
+    <main>
       <Navbar />
       <HeroSection />
       <AboutSection />
       <ServicesSection />
       <WhyChooseUsSection />
-      <BookingFormSection />
+      {/* Proof before the ask: people decide faster when the reassurance comes first. */}
       <TestimonialsSection />
+      <BookingFormSection />
       <ContactSection />
       <Footer />
     </main>

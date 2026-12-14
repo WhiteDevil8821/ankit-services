@@ -1,208 +1,136 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import type React from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
-import { Menu, X, Phone } from "lucide-react"
+import Image from "next/image"
+import { Menu, Phone, X } from "lucide-react"
 import { cn } from "@/lib/utils"
-import Image from 'next/image'
-import logo from '@/public/logo.png'
+import logo from "@/public/logo.png"
 
-const sections = [
-  { id: "hero", label: "Home", href: "#hero" },
-  { id: "about", label: "About", href: "#about" },
-  { id: "services", label: "Services", href: "#services" },
-  { id: "why-choose-us", label: "Why Us", href: "#why-choose-us" },
-  { id: "booking", label: "Book Now", href: "#booking" },
-  { id: "testimonials", label: "Testimonials", href: "#testimonials" },
-  { id: "contact", label: "Contact", href: "#contact" },
+const links = [
+  { href: "#about", label: "About" },
+  { href: "#services", label: "Services" },
+  { href: "#why-choose-us", label: "Why us" },
+  { href: "#testimonials", label: "Reviews" },
+  { href: "#contact", label: "Contact" },
 ]
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false)
-  const [isScrolled, setIsScrolled] = useState(false)
-  const [activeSection, setActiveSection] = useState("hero")
+  const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 10) {
-        setIsScrolled(true)
-      } else {
-        setIsScrolled(false)
-      }
-
-      const sectionElements = sections.map((section) => ({
-        id: section.id,
-        element: document.getElementById(section.id),
-      }))
-
-      const currentSection = sectionElements.reduce((acc, section) => {
-        if (!section.element) return acc
-        const rect = section.element.getBoundingClientRect()
-        const isInView = rect.top <= 150 && rect.bottom >= 150
-        if (isInView) return section.id
-        return acc
-      }, "hero")
-
-      setActiveSection(currentSection)
-    }
-
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
-  const handleLinkClick = () => {
-    setIsOpen(false)
-  }
+  // Lock body scroll while the mobile sheet is open.
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : ""
+    return () => {
+      document.body.style.overflow = ""
+    }
+  }, [open])
 
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        isScrolled ? "bg-white shadow-md py-2" : "bg-yellow-50 py-4"
+        "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,color] duration-300",
+        scrolled || open
+          ? "bg-paper/95 text-ink shadow-[inset_0_-1px_0_hsl(var(--border))] backdrop-blur-md"
+          : "bg-transparent text-paper",
       )}
-      aria-label="Main navigation"
+      style={
+        {
+          // Single line colour that flips with the nav state.
+          "--nav-line": scrolled || open ? "hsl(var(--ink) / 0.22)" : "hsl(var(--paper) / 0.35)",
+        } as React.CSSProperties
+      }
     >
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2" aria-label="Ankit Services Homepage">
-            <Image
-              src={logo}
-              alt="Ankit Services Logo"
-              width={50}
-              height={50}
-              className="object-contain"
-            />
-            <span className="font-bold text-lg uppercase tracking-wide text-gray-800 font-sans">
-              Ankit Services
-            </span>
-          </Link>
+      <div className="mx-auto flex h-[76px] max-w-shell items-center justify-between gap-6 px-5 lg:px-8">
+        <Link href="#hero" className="flex items-center gap-3" aria-label="Ankit Services — back to top">
+          <Image src={logo} alt="" width={40} height={40} className="h-10 w-10 shrink-0 object-contain" priority />
+          <span className="font-display text-[13px] font-extrabold uppercase leading-[1.05] tracking-[0.14em]">
+            Ankit
+            <br />
+            Services
+          </span>
+        </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-6" role="navigation">
-            {sections.map((section) => (
-              <NavLink
-                key={section.id}
-                href={section.href}
-                label={section.label}
-                isScrolled={isScrolled}
-                isActive={activeSection === section.id}
-              />
-            ))}
-
-            {/* Call Button */}
+        <nav className="hidden items-center gap-8 lg:flex" aria-label="Main">
+          {links.map((link) => (
             <Link
-              href="tel:+919308776501"
-              className="flex items-center gap-2 px-4 py-2 rounded-full bg-yellow-500 text-black hover:bg-yellow-600 transition-colors"
-              title="Call Now"
+              key={link.href}
+              href={link.href}
+              className="text-[13px] font-semibold tracking-wide opacity-70 transition-opacity hover:opacity-100"
             >
-              <Phone className="h-4 w-4" />
-              <span className="font-medium">Call Now</span>
+              {link.label}
             </Link>
-          </nav>
+          ))}
+        </nav>
 
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 rounded-md text-black"
-            aria-label="Toggle mobile menu"
+        <div className="flex items-center gap-3">
+          <a
+            href="tel:+919308776501"
+            className="hidden h-11 items-center gap-2 rounded-full border border-[color:var(--nav-line)] px-5 text-[13px] font-semibold transition-opacity hover:opacity-70 sm:flex"
           >
-            {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            <Phone className="h-4 w-4" />
+            <span className="font-mono tracking-tight">93087 76501</span>
+          </a>
+          <Link
+            href="#booking"
+            className="hidden h-11 items-center rounded-full bg-signal px-6 text-[13px] font-bold text-ink shadow-[0_2px_0_0_hsl(var(--signal-deep))] transition-transform hover:-translate-y-px active:translate-y-0 active:shadow-none md:flex"
+          >
+            Book a ride
+          </Link>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-[color:var(--nav-line)] lg:hidden"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Navigation */}
-      {isOpen && (
-        <div className="fixed inset-0 bg-yellow-50 z-40 md:hidden flex flex-col items-center justify-center space-y-8 p-4 transition-all duration-300">
-          {/* Close Button */}
-          <button
-            onClick={() => setIsOpen(false)}
-            className="absolute top-4 right-4 p-2 text-black"
-            aria-label="Close mobile menu"
-          >
-            <X className="h-8 w-8" />
-          </button>
-
-          {sections.map((section) => (
-            <MobileNavLink
-              key={section.id}
-              href={section.href}
-              label={section.label}
-              onClick={handleLinkClick}
-              isActive={activeSection === section.id}
-            />
-          ))}
-
-          {/* Call Button */}
-          <Link
-            href="tel:+919308776501"
-            className="flex items-center gap-2 px-6 py-3 bg-yellow-500 text-black rounded-full hover:bg-yellow-600 transition-colors"
-            onClick={handleLinkClick}
-            title="Call Now"
-          >
-            <Phone className="h-5 w-5" />
-            <span className="font-medium">Call Now</span>
-          </Link>
+      {open && (
+        <div id="mobile-menu" className="border-t border-ink/10 bg-paper text-ink lg:hidden">
+          <nav className="mx-auto flex max-w-shell flex-col px-5 py-4" aria-label="Mobile">
+            {links.map((link, i) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="flex items-baseline gap-4 border-b border-ink/8 py-4 text-2xl font-semibold last:border-0"
+              >
+                <span className="font-mono text-xs text-muted-foreground">0{i + 1}</span>
+                {link.label}
+              </Link>
+            ))}
+            <div className="mt-4 grid grid-cols-2 gap-3 pb-4">
+              <Link
+                href="#booking"
+                onClick={() => setOpen(false)}
+                className="flex h-12 items-center justify-center rounded-full bg-signal text-sm font-bold text-ink"
+              >
+                Book a ride
+              </Link>
+              <a
+                href="tel:+919308776501"
+                className="flex h-12 items-center justify-center gap-2 rounded-full border border-ink/25 text-sm font-semibold"
+              >
+                <Phone className="h-4 w-4" /> Call
+              </a>
+            </div>
+          </nav>
         </div>
       )}
     </header>
-  )
-}
-
-// Desktop Navigation Link
-function NavLink({
-  href,
-  label,
-  isScrolled,
-  isActive,
-}: {
-  href: string
-  label: string
-  isScrolled: boolean
-  isActive: boolean
-}) {
-  return (
-    <Link
-      href={href}
-      className={cn(
-        "font-medium transition-colors relative",
-        isScrolled ? "text-gray-800" : "text-gray-800",
-        isActive && "text-yellow-600"
-      )}
-      title={`Go to ${label} section`}
-    >
-      {label}
-      {isActive && (
-        <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-yellow-500 rounded-full"></span>
-      )}
-    </Link>
-  )
-}
-
-// Mobile Navigation Link
-function MobileNavLink({
-  href,
-  label,
-  onClick,
-  isActive,
-}: {
-  href: string
-  label: string
-  onClick: () => void
-  isActive: boolean
-}) {
-  return (
-    <Link
-      href={href}
-      onClick={onClick}
-      className={cn(
-        "text-black text-2xl font-medium transition-colors",
-        isActive ? "text-yellow-600" : "hover:text-yellow-600"
-      )}
-      title={`Go to ${label} section`}
-    >
-      {label}
-    </Link>
   )
 }
