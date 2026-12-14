@@ -26,7 +26,7 @@ const reviews = [
 
 export default function TestimonialsSection() {
   return (
-    <section id="testimonials" className="bg-paper py-24 lg:py-32" aria-labelledby="testimonials-heading">
+    <section id="testimonials" className="bg-paper py-16 lg:py-24" aria-labelledby="testimonials-heading">
       <div className="mx-auto max-w-shell px-5 lg:px-8">
         <div className="mb-14 flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>

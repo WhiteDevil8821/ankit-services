@@ -64,7 +64,7 @@ export default function BookingFormSection() {
   }
 
   return (
-    <section id="booking" className="relative bg-paper py-24 lg:py-32" aria-labelledby="booking-heading">
+    <section id="booking" className="relative bg-paper py-16 lg:py-24" aria-labelledby="booking-heading">
       <div className="mx-auto max-w-shell px-5 lg:px-8">
         <div className="mb-12 max-w-2xl">
           <p className="eyebrow mb-5 text-signal-deep">05 / Book a ride</p>

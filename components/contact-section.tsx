@@ -2,7 +2,7 @@ import { ArrowUpRight, Clock, Instagram, Mail, MapPin, Phone } from "lucide-reac
 
 export default function ContactSection() {
   return (
-    <section id="contact" className="relative overflow-hidden bg-signal py-24 text-ink lg:py-32" aria-labelledby="contact-heading">
+    <section id="contact" className="relative overflow-hidden bg-signal py-16 text-ink lg:py-24" aria-labelledby="contact-heading">
       <div
         aria-hidden
         className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full border-[3rem] border-ink/5"

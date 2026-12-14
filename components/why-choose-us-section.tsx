@@ -25,7 +25,7 @@ const reasons = [
 
 export default function WhyChooseUsSection() {
   return (
-    <section id="why-choose-us" className="grid-paper py-24 text-paper lg:py-32" aria-labelledby="why-heading">
+    <section id="why-choose-us" className="grid-paper py-16 text-paper lg:py-24" aria-labelledby="why-heading">
       <div className="mx-auto max-w-shell px-5 lg:px-8">
         <div className="mb-16 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>

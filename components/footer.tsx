@@ -27,7 +27,7 @@ const columns = [
 export default function Footer() {
   return (
     <footer className="bg-ink text-paper" aria-labelledby="footer-heading">
-      <div className="mx-auto max-w-shell px-5 py-16 lg:px-8">
+      <div className="mx-auto max-w-shell px-5 py-12 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr]">
           <div>
             <div className="flex items-center gap-3">

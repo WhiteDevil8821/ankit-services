@@ -3,7 +3,7 @@ import Link from "next/link"
 
 export default function AboutSection() {
   return (
-    <section id="about" className="bg-paper py-24 lg:py-32" aria-labelledby="about-heading">
+    <section id="about" className="bg-paper py-16 lg:py-24" aria-labelledby="about-heading">
       <div className="mx-auto max-w-shell px-5 lg:px-8">
         <div className="grid gap-14 lg:grid-cols-[0.78fr_1.22fr] lg:gap-20">
           <div>
@@ -45,7 +45,7 @@ export default function AboutSection() {
               </p>
             </div>
 
-            <ul className="mt-12 grid gap-px overflow-hidden rounded-xl border border-ink/12 bg-ink/12 sm:grid-cols-3">
+            <ul className="mt-8 grid gap-px overflow-hidden rounded-xl border border-ink/12 bg-ink/12 sm:grid-cols-3">
               {[
                 { icon: ShieldCheck, title: "Maintained fleet", text: "Serviced, inspected, cleaned between rides." },
                 { icon: Clock, title: "Punctual by default", text: "Early beats late. Airport runs, always on time." },

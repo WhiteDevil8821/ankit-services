@@ -34,7 +34,7 @@ const services = [
 
 export default function ServicesSection() {
   return (
-    <section id="services" className="bg-paper-deep py-24 lg:py-32" aria-labelledby="services-heading">
+    <section id="services" className="bg-paper-deep py-16 lg:py-24" aria-labelledby="services-heading">
       <div className="mx-auto max-w-shell px-5 lg:px-8">
         <div className="mb-14 flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>

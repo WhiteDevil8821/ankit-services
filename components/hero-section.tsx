@@ -21,7 +21,7 @@ export default function HeroSection() {
       />
       <div aria-hidden className="grid-paper pointer-events-none absolute inset-0 opacity-40" />
 
-      <div className="relative mx-auto grid max-w-shell items-center gap-12 px-5 pb-20 pt-32 lg:grid-cols-[0.94fr_1.06fr] lg:gap-14 lg:px-8 lg:pb-28 lg:pt-40">
+      <div className="relative mx-auto grid max-w-shell items-center gap-12 px-5 pb-14 pt-28 lg:grid-cols-[0.94fr_1.06fr] lg:gap-14 lg:px-8 lg:pb-20 lg:pt-32">
         <div>
           <div className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-paper/20 py-1.5 pl-1.5 pr-4 text-[12px] font-semibold">
             <span className="flex items-center gap-1.5 rounded-full bg-signal px-2.5 py-1 text-ink">
